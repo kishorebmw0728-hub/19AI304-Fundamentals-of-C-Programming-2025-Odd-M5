@@ -39,7 +39,43 @@
 ### Step 12: 
   Stop
 # Program:
+#include <stdio.h>
+
+void swapv(int x, int y);
+void swapr(int *x, int *y);
+
+void swapv(int x, int y) {
+    int temp;
+    temp = x;
+    x = y;
+    y = temp;
+    printf("Inside swapv (formal parameters): a = %d, b = %d\n", x, y);
+}
+
+void swapr(int *x, int *y) {
+    int temp;
+    temp = *x;
+    *x = *y;
+    *y = temp;
+    printf("Inside swapr (actual parameters via pointers): a = %d, b = %d\n", *x, *y);
+}
+
+int main() {
+    int a = 10, b = 20;
+
+    printf("Before swapv: a = %d, b = %d\n", a, b);
+    swapv(a, b);
+    printf("After swapv:  a = %d, b = %d\n\n", a, b);
+
+    printf("Before swapr: a = %d, b = %d\n", a, b);
+    swapr(&a, &b);
+    printf("After swapr:  a = %d, b = %d\n", a, b);
+
+    return 0;
+}
 # Output:
+<img width="361" height="235" alt="image" src="https://github.com/user-attachments/assets/50c72db5-b42d-4c45-90f6-9e16c0f2c04f" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,7 +113,42 @@
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int n, i;
+    int arr[100];
+    int *ptr = arr;
+    int sum = 0;
+    float average;
+
+    printf("Enter number of elements (max 100): ");
+    scanf("%d", &n);
+
+    if (n <= 0 || n > 100) {
+        printf("Invalid array size.\n");
+        return 0;
+    }
+
+    printf("Enter %d elements:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", ptr + i);
+    }
+
+    for (i = 0; i < n; i++) {
+        sum += *(ptr + i);
+    }
+
+    average = (float)sum / n;
+
+    printf("Sum = %d\n", sum);
+    printf("Average = %.2f\n", average);
+
+    return 0;
+}
 # Output:
+<img width="346" height="137" alt="image" src="https://github.com/user-attachments/assets/bc41a85a-9fee-4d21-8476-780e54f72154" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +190,48 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int n, i;
+    int arr[100];
+    int *left, *right, temp;
+
+    printf("Enter number of elements (max 100): ");
+    scanf("%d", &n);
+
+    if (n <= 0 || n > 100) {
+        printf("Invalid array size.\n");
+        return 0;
+    }
+
+    printf("Enter %d elements:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    left = arr;
+    right = arr + n - 1;
+
+    while (left < right) {
+        temp = *left;
+        *left = *right;
+        *right = temp;
+        left++;
+        right--;
+    }
+
+    printf("Reversed array:\n");
+    for (i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+
+    return 0;
+}
 # Output:
+<img width="350" height="141" alt="image" src="https://github.com/user-attachments/assets/b274f62d-fdf0-4790-b3d7-23f4296205e0" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +273,47 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int n, i;
+    int arr[100];
+    int *ptr = arr;
+    int largest, smallest;
+
+    printf("Enter number of elements (max 100): ");
+    scanf("%d", &n);
+
+    if (n <= 0 || n > 100) {
+        printf("Invalid array size.\n");
+        return 0;
+    }
+
+    printf("Enter %d elements:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", ptr + i);
+    }
+
+    largest = *ptr;
+    smallest = *ptr;
+
+    for (i = 1; i < n; i++) {
+        if (*(ptr + i) > largest) {
+            largest = *(ptr + i);
+        }
+        if (*(ptr + i) < smallest) {
+            smallest = *(ptr + i);
+        }
+    }
+
+    printf("Largest element = %d\n", largest);
+    printf("Smallest element = %d\n", smallest);
+
+    return 0;
+}
 # Output:
+<img width="352" height="162" alt="image" src="https://github.com/user-attachments/assets/7b9073cb-fbee-462c-abe9-d7a99e09ad0b" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +349,49 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int n, i, key;
+    int arr[100];
+    int *ptr = arr;
+    int found = -1;
+
+    printf("Enter number of elements (max 100): ");
+    scanf("%d", &n);
+
+    if (n <= 0 || n > 100) {
+        printf("Invalid array size.\n");
+        return 0;
+    }
+
+    printf("Enter %d elements:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", ptr + i);
+    }
+
+    printf("Enter the element to search: ");
+    scanf("%d", &key);
+
+    for (i = 0; i < n; i++) {
+        if (*(ptr + i) == key) {
+            found = i;
+            break;
+        }
+    }
+
+    if (found != -1) {
+        printf("Element %d found at position %d (index %d).\n", key, found + 1, found);
+    } else {
+        printf("Element %d not found in the array.\n", key);
+    }
+
+    return 0;
+}
 # Output:
+<img width="356" height="161" alt="image" src="https://github.com/user-attachments/assets/18de9e17-9e64-41a0-9a46-f90cfe8345d9" />
+<img width="366" height="142" alt="image" src="https://github.com/user-attachments/assets/2b42f694-2d41-4435-8c7b-8e8e30c2e373" />
+
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
